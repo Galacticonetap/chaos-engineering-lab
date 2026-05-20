@@ -1,0 +1,16 @@
+﻿apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: web-show-network-delay
+  namespace: default
+spec:
+  action: delay
+  mode: all
+  selector:
+    labelSelectors:
+      app: web-show
+  delay:
+    latency: '200ms'
+    jitter: '20ms'
+  direction: to
+  duration: '5m'
